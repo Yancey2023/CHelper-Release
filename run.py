@@ -56,3 +56,10 @@ if last_blog_changelog != blog_release_notes:
     with open(f'D:\\VS Code\\project\\blog\\source\\_posts\\chelper-release-notes.md', 'w') as file:
         file.write(blog_release_notes)
     os.system('cd D:\\VS Code\\project\\blog && git add . && git commit -m "update chelper-release-notes" && git push')
+
+# genreate qq group files
+shutil.rmtree('.\\qq', ignore_errors=True)
+os.mkdir('.\\qq')
+shutil.copyfile(f'{chelper_android_source_path}\\app\\build\\outputs\\apk\\release\\{output_file}', f'.\\qq\\{output_file.replace(".apk", ".Apk")}')
+with open(f'.\\qq\\release_note.txt', 'w') as file:
+    file.write(changelog.split('\n\n')[0])
