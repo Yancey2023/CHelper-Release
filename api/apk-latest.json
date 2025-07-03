@@ -1,7 +1,7 @@
 {
-    "version": "0.3.4-beta",
+    "version": "0.3.5-beta",
     "version_code": 64,
-    "version_name": "0.3.4-beta",
-    "link": "https://www.yanceymc.cn/api/chelper/apk/CHelper-0.3.4-beta.apk",
-    "changelog": "1. \u4fee\u590d\uff1a\u60ac\u6d6e\u7a97\u6a21\u5f0f\u8fd4\u56de\u952e\u5931\u6548"
+    "version_name": "0.3.5-beta",
+    "link": "https://www.yanceymc.cn/api/chelper/apk/CHelper-0.3.5-beta.apk",
+    "changelog": "1. \u65b0\u589e\uff1a\u672c\u5730\u547d\u4ee4\u5e93\u652f\u6301\u7684\u6570\u636e\u5bfc\u5165\u5bfc\u51fa\n2. \u4fee\u590d\uff1a\u90e8\u5206\u60c5\u51b5\u4e0b\u5e94\u7528\u5d29\u6e83\n3. \u4fee\u6539\uff1aexecute\u547d\u4ee4\u7684\u547d\u4ee4\u7ed3\u6784\u4f1a\u628a\u4e2d\u95f4\u7684\u53c2\u6570\u7528...\u4ee3\u66ff\u4ee5\u51cf\u5c0f\u957f\u5ea6\n4. \u4fee\u6539\uff1a\u5c06\u6240\u6709ID\u540c\u6b65\u5230\u6700\u65b0\u7248"
 }
