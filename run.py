@@ -3,11 +3,11 @@ import shutil
 import subprocess
 import json
 
-
+original_dir = os.getcwd()
 chelper_android_source_path = 'D:\\AS\\project\\CHelper-Android'
+blog_source_path = 'D:\\VS Code\\project\\blog'
 
 # build apk
-original_dir = os.getcwd()
 os.chdir(chelper_android_source_path)
 shutil.rmtree('.\\app\\build\\outputs', ignore_errors=True)
 subprocess.run(['gradlew.bat', 'assembleRelease'], check=True)
@@ -50,12 +50,16 @@ tags: CHelper
 ---
 
 ''' + changelog
-with open(f'D:\\VS Code\\project\\blog\\source\\_posts\\chelper-release-notes.md', 'r') as file:
+with open(f'{blog_source_path}\\source\\_posts\\chelper-release-notes.md', 'r') as file:
     last_blog_changelog = file.read()
 if last_blog_changelog != blog_release_notes:
-    with open(f'D:\\VS Code\\project\\blog\\source\\_posts\\chelper-release-notes.md', 'w') as file:
+    with open(f'{blog_source_path}\\source\\_posts\\chelper-release-notes.md', 'w') as file:
         file.write(blog_release_notes)
-    os.system('cd "D:\\VS Code\\project\\blog" ; git add . ; git commit -m "update chelper-release-notes" ; git push')
+    os.chdir(blog_source_path)
+    os.system('git add .')
+    os.system('git commit -m "update chelper-release-notes"')
+    os.system('git push')
+    os.chdir(original_dir)
 
 # genreate qq group files
 shutil.rmtree('.\\qq', ignore_errors=True)
@@ -65,4 +69,6 @@ with open(f'.\\qq\\release_note.txt', 'w') as file:
     file.write(changelog.split('\n\n')[0])
 
 # upload
-os.system('git add . ; git commit -m "release new version" ; git push')
+os.system('git add .')
+os.system('git commit -m "release version {version_name}')
+os.system('git push')
