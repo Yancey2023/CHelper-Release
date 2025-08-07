@@ -49,7 +49,7 @@ with open(f'.\\api\\apk-latest.json', 'w') as file:
 
 # genreate document changelog
 print('generating document changelog...')
-document_release_notes = '# CHelper 更新日志\n' + changelog
+document_release_notes = '# CHelper 更新日志\n\n' + changelog
 with open(f'{document_source_path}\\src\\chelper-release-notes.md', 'r') as file:
     last_document_changelog = file.read()
 if last_document_changelog != document_release_notes:
