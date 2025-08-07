@@ -57,7 +57,7 @@ if last_document_changelog != document_release_notes:
         file.write(document_release_notes)
     os.chdir(document_source_path)
     os.system('git add .')
-    os.system('git commit -m "bump version {version_name}"')
+    os.system(f'git commit -m "bump version {version_name}"')
     os.system('git push')
     os.chdir(original_dir)
 
@@ -72,5 +72,5 @@ with open(f'.\\qq\\release_note.txt', 'w') as file:
 # upload
 print('uploading...')
 os.system('git add .')
-os.system('git commit -m "bump version {version_name}')
+os.system(f'git commit -m "bump version {version_name}')
 os.system('git push')
