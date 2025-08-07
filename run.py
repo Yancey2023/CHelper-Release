@@ -5,7 +5,7 @@ import json
 
 original_dir = os.getcwd()
 chelper_android_source_path = 'D:\\AS\\project\\CHelper-Android'
-blog_source_path = 'D:\\VS Code\\project\\blog'
+document_source_path = 'E:\\project\\CHelper\\CHelper-Doc'
 
 # build apk
 print('building apk...')
@@ -47,23 +47,17 @@ with open(f'.\\api\\apk-latest.json', 'w') as file:
         'changelog': version_changelog
     }, file, indent=4)
 
-# genreate blog changelog
-print('generating blog changelog...')
-blog_release_notes = '''---
-title: CHelper更新日志
-date: 2025-05-31 04:57:32
-tags: CHelper
----
-
-''' + changelog
-with open(f'{blog_source_path}\\source\\_posts\\chelper-release-notes.md', 'r') as file:
-    last_blog_changelog = file.read()
-if last_blog_changelog != blog_release_notes:
-    with open(f'{blog_source_path}\\source\\_posts\\chelper-release-notes.md', 'w') as file:
-        file.write(blog_release_notes)
-    os.chdir(blog_source_path)
+# genreate document changelog
+print('generating document changelog...')
+document_release_notes = '# CHelper 更新日志\n' + changelog
+with open(f'{document_source_path}\\src\\chelper-release-notes.md', 'r') as file:
+    last_document_changelog = file.read()
+if last_document_changelog != document_release_notes:
+    with open(f'{document_source_path}\\src\\chelper-release-notes.md', 'w') as file:
+        file.write(document_release_notes)
+    os.chdir(document_source_path)
     os.system('git add .')
-    os.system('git commit -m "update chelper-release-notes"')
+    os.system('git commit -m "bump version {version_name}"')
     os.system('git push')
     os.chdir(original_dir)
 
@@ -78,5 +72,5 @@ with open(f'.\\qq\\release_note.txt', 'w') as file:
 # upload
 print('uploading...')
 os.system('git add .')
-os.system('git commit -m "release version {version_name}')
+os.system('git commit -m "bump version {version_name}')
 os.system('git push')
