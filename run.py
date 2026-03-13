@@ -21,7 +21,7 @@ version_changelog = '\n'.join(changelog.split('\n\n')[0].split('\n')[1:])
 # generate archive files
 print('generating archive files...')
 shutil.copytree(f'{source_path}\\CHelper-Android\\app\\build\\outputs', f'.\\CHelper-Android\\CHelper-{version_name}', dirs_exist_ok=True)
-shutil.copyfile(f'{source_path}\\CHelper-Android\\app\\build\\outputs\\apk\\release\\{output_file}', f'.\\CHelper-Android\\{output_file}')
+shutil.copyfile(f'{source_path}\\CHelper-Android\\app\\build\\outputs\\apk\\release\\{output_file}', f'.\\CHelper-Android\\CHelper-{version_name}.apk')
 
 # generate api files
 print('generating api files...')
@@ -48,7 +48,7 @@ if last_document_changelog != document_release_notes:
 print('generating qq group files...')
 shutil.rmtree('.\\qq', ignore_errors=True)
 os.mkdir('.\\qq')
-shutil.copyfile(f'{source_path}\\CHelper-Android\\app\\build\\outputs\\apk\\release\\{output_file}', f'.\\qq\\{output_file.replace(".apk", ".Apk")}')
+shutil.copyfile(f'{source_path}\\CHelper-Android\\app\\build\\outputs\\apk\\release\\{output_file}', f'.\\qq\\CHelper-{version_name}.Apk')
 with open('.\\qq\\release_note.txt', 'w', encoding='utf-8') as file:
     file.write(changelog.split('\n\n')[0])
 
@@ -56,4 +56,4 @@ with open('.\\qq\\release_note.txt', 'w', encoding='utf-8') as file:
 print('uploading...')
 os.system('git add .')
 os.system(f'git commit -m "bump version {version_name}')
-os.system('git push')
+# os.system('git push')
