@@ -3,6 +3,7 @@
     "isForce": false,
     "isBigDialog": false,
     "isEnableCommandLab": true,
+    "publicLibraryMinVersion": 77,
     "title": "加入我们",
     "message": "CHelper作为一个开源的命令助手，已持续维护了3年，这占用了我绝大多数的课外时间。目前项目维护者较少，如果你喜欢我们的作品并愿意为此作出贡献，欢迎加入CHelper开发组。"
 }
