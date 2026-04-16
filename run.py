@@ -1,5 +1,6 @@
 import os
 import shutil
+import subprocess
 import json
 
 source_path = 'D:\\CLion\\project\\CHelper-Core'
@@ -54,6 +55,6 @@ with open('.\\qq\\release_note.txt', 'w', encoding='utf-8') as file:
 
 # upload
 print('uploading...')
-os.system('git add .')
-os.system(f'git commit -m "bump version {version_name}')
-# os.system('git push')
+subprocess.run(["git", "add", "."])
+subprocess.run(["git", "commit", "-m", f'"bump version {version_name}"'])
+# subprocess.run(["git", "push"])
