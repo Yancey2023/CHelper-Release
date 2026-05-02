@@ -56,5 +56,5 @@ with open('.\\qq\\release_note.txt', 'w', encoding='utf-8') as file:
 # upload
 print('uploading...')
 subprocess.run(["git", "add", "."])
-subprocess.run(["git", "commit", "-m", f'"bump version {version_name}"'])
+subprocess.run(["git", "commit", "-m", f'bump version {version_name}'])
 # subprocess.run(["git", "push"])
