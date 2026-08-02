@@ -19,11 +19,7 @@ output_file = metadata["elements"][0]["outputFile"]
 
 # read changelog
 print("reading changelog...")
-with open(
-    f"{source_path}\\CHelper-Android\\app\\src\\main\\assets\\about\\release_note.txt",
-    "r",
-    encoding="utf-8",
-) as file:
+with open(f"{source_path}\\CHANGELOG.md", "r", encoding="utf-8") as file:
     changelog = file.read()
 version_changelog = "\n".join(changelog.split("\n\n")[0].split("\n")[1:])
 
@@ -58,20 +54,9 @@ with open(".\\api\\apk-latest.json", "w", encoding="utf-8") as file:
         indent=4,
     )
 
-# generate document changelog
-print("generating document changelog...")
-document_release_notes = "# CHelper 更新日志\n\n" + changelog
-with open(
-    f"{source_path}\\CHelper-Doc\\src\\chelper-release-notes.md", "r", encoding="utf-8"
-) as file:
-    last_document_changelog = file.read()
-if last_document_changelog != document_release_notes:
-    with open(
-        f"{source_path}\\CHelper-Doc\\src\\chelper-release-notes.md",
-        "w",
-        encoding="utf-8",
-    ) as file:
-        file.write(document_release_notes)
+# generate api changelog
+print("generating api changelog...")
+shutil.copyfile(f"{source_path}\\CHANGELOG.md", ".\\api\\CHANGELOG.md")
 
 # generate qq group files
 print("generating qq group files...")
