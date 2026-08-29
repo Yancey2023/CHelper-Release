@@ -1,13 +1,26 @@
-name: deploy
+name: Deploy
+
 on:
   push:
+    branches:
+      - main
     paths:
       - '.github/workflows/deploy.yml'
+      - 'publish_apk.py'
       - 'api/**'
 
+permissions:
+  contents: read
+
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
+
 jobs:
-  build:
+  deploy-api:
+    name: Deploy API files
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - name: Deploy
@@ -19,3 +32,20 @@ jobs:
           REMOTE_HOST: ${{ secrets.REMOTE_HOST }}
           REMOTE_USER: ${{ secrets.REMOTE_USER }}
           TARGET: ${{ secrets.TARGET }}
+
+  publish-apk:
+    name: Publish APK release
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The previous commit may be several commits behind for a batched push.
+          fetch-depth: 0
+
+      - name: Publish APK if metadata changed
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+          AUTOPATCH_BASE_URL: https://autopatch.lansn.icu
+          AUTOPATCH_TOKEN: ${{ secrets.AUTOPATCH_TOKEN }}
+        run: python3 publish_apk.py --if-metadata-changed
