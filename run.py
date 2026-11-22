@@ -3,12 +3,12 @@ import os
 import shutil
 import subprocess
 
-source_path = "D:\\CLion\\project\\CHelper-Core"
+source_path = "E:\\project\\CHelper\\CHelper"
 
 # read metadata
 print("reading metadata...")
 with open(
-    f"{source_path}\\CHelper-Android\\app\\build\\outputs\\apk\\release\\output-metadata.json",
+    f"{source_path}\\CHelper-Compose\\apps\\android\\build\\outputs\\apk\\release\\output-metadata.json",
     "r",
     encoding="utf-8",
 ) as file:
@@ -26,19 +26,19 @@ version_changelog = "\n".join(changelog.split("\n\n")[0].split("\n")[1:])
 # generate archive files
 print("generating archive files...")
 shutil.copytree(
-    f"{source_path}\\CHelper-Android\\app\\build\\outputs",
+    f"{source_path}\\CHelper-Compose\\apps\\android\\build\\outputs",
     f".\\CHelper-Android\\CHelper-{version_name}",
     dirs_exist_ok=True,
 )
 shutil.copyfile(
-    f"{source_path}\\CHelper-Android\\app\\build\\outputs\\apk\\release\\{output_file}",
+    f"{source_path}\\CHelper-Compose\\apps\\android\\build\\outputs\\apk\\release\\{output_file}",
     f".\\CHelper-Android\\CHelper-{version_name}.apk",
 )
 
 # generate api files
 print("generating api files...")
 shutil.copyfile(
-    f"{source_path}\\CHelper-Android\\app\\build\\outputs\\apk\\release\\{output_file}",
+    f"{source_path}\\CHelper-Compose\\apps\\android\\build\\outputs\\apk\\release\\{output_file}",
     ".\\api\\CHelper-latest.apk",
 )
 with open(".\\api\\apk-latest.json", "w", encoding="utf-8") as file:
@@ -63,7 +63,7 @@ print("generating qq group files...")
 shutil.rmtree(".\\qq", ignore_errors=True)
 os.mkdir(".\\qq")
 shutil.copyfile(
-    f"{source_path}\\CHelper-Android\\app\\build\\outputs\\apk\\release\\{output_file}",
+    f"{source_path}\\CHelper-Compose\\apps\\android\\build\\outputs\\apk\\release\\{output_file}",
     f".\\qq\\CHelper-{version_name}.Apk",
 )
 with open(".\\qq\\release_note.txt", "w", encoding="utf-8") as file:
