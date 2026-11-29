@@ -1,7 +1,7 @@
 {
-    "version": "26.2.0",
-    "version_code": 87,
-    "version_name": "26.2.0",
+    "version": "26.3.0",
+    "version_code": 88,
+    "version_name": "26.3.0",
     "link": "https://www.yanceymc.cn/api/chelper/CHelper-latest.apk",
-    "changelog": "1. \u4fee\u6539\uff1a\u5927\u91cf\u6027\u80fd\u4f18\u5316\n2. \u4fee\u6539\uff1a\u5c06\u6240\u6709ID\u540c\u6b65\u5230\u6700\u65b0\u7248\n3. \u4fee\u590d\uff1a\u4fee\u590d\u4e86\u5df2\u77e5bug"
+    "changelog": "1. \u589e\u52a0\uff1a\u8865\u5168\u63d0\u793a\u652f\u6301\u5185\u5bb9\u9884\u89c8\n2. \u4fee\u6539\uff1a\u5c06\u6240\u6709ID\u540c\u6b65\u5230\u6700\u65b0\u7248\uff0c\u5e76\u4e3a\u6ca1\u6709\u7ffb\u8bd1\u7684\u5185\u5bb9\u6dfb\u52a0 AI \u7ffb\u8bd1"
 }
